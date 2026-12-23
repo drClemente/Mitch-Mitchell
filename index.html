@@ -95,7 +95,8 @@
             width: 100%;
             box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
             border-top: 6px solid var(--accent);
-            overflow: hidden;
+            max-height: calc(100dvh - 2rem);
+            overflow-y: auto;
             animation: modalPop 0.28s ease-out;
         }
 
@@ -189,8 +190,15 @@
             gap: 0.65rem;
         }
 
+        .splash-action {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
         .btn-splash {
-            width: 100%;
+            width: auto;
+            max-width: 100%;
             background-color: var(--primary);
             color: white;
             border: none;
@@ -779,6 +787,11 @@
                 <p>
                     <strong>Mitch Mitchell Score</strong> è attualmente rilasciato in versione <strong>Beta 9</strong>: il programma è in fase attiva di sviluppo e sperimentazione e <strong>non dispone ancora del 100% delle funzionalità definitive</strong>.
                 </p>
+                <div class="splash-action">
+                <button type="button" id="closeSplashBtn" class="btn-splash">
+                    Ho capito, accedi al sito
+                </button>
+                </div>
                 <ul>
                     <li>Potrebbero verificarsi anomalie o limitazioni in scenari di gara particolari.</li>
                     <li>Si consiglia di effettuare salvataggi frequenti tramite la funzione <em>Salva JSON</em> e di verificare sempre i conteggi prima della pubblicazione ufficiale.</li>
@@ -786,9 +799,6 @@
                 </ul>
             </div>
             <div class="splash-footer">
-                <button type="button" id="closeSplashBtn" class="btn-splash">
-                    Ho capito, accedi al sito
-                </button>
                 <div class="splash-hint">Puoi rivedere questo avviso in qualsiasi momento dal footer</div>
             </div>
         </div>
