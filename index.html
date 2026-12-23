@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Mitch Mitchell Score (Beta 9) — Software Open Source per Tornei di Bridge</title>
     <meta name="description" content="Software gratuito e open source (Beta 9) per il calcolo Matchpoint nei tornei a coppie di Bridge (movimento Mitchell). Funziona offline in un singolo file HTML.">
     <style>
@@ -767,6 +767,51 @@
                 text-align: center;
             }
         }
+
+        /* Responsive splash: safe areas, small screens and landscape */
+        .splash-overlay {
+            box-sizing: border-box;
+            height: 100%;
+            height: 100dvh;
+            padding: 12px;
+            padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+        .splash-modal {
+            box-sizing: border-box;
+            min-width: 0;
+            max-height: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            overflow-wrap: anywhere;
+        }
+        .splash-header { flex-wrap: wrap; }
+        .btn-splash { touch-action: manipulation; min-height: 48px; white-space: normal; line-height: 1.35; }
+        .btn-splash:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+        @media (max-width: 600px), (max-height: 600px) {
+            .splash-header { padding: .8rem 1rem; gap: .4rem; }
+            .splash-title { font-size: 1.05rem; }
+            .splash-body { padding: 1rem; }
+            .splash-alert { padding: .65rem .75rem; margin-bottom: .65rem; }
+            .splash-body p { font-size: .95rem; line-height: 1.45; margin-bottom: .65rem; }
+            .splash-body ul { font-size: .9rem; line-height: 1.45; margin: .5rem 0 .5rem 1.1rem; }
+            .splash-action { margin: .9rem 0; }
+            .btn-splash { width: 100%; max-width: 340px; font-size: 1rem; padding: .75rem 1rem; }
+            .splash-footer { padding: .7rem 1rem; }
+        }
+        @media (orientation: landscape) and (max-height: 500px) {
+            .splash-modal { max-width: 700px; }
+        }
+        @media (max-width: 360px) {
+            .splash-header { align-items: flex-start; flex-direction: column; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .splash-modal { animation: none; }
+            .splash-overlay, .btn-splash { transition: none; }
+        }
     </style>
 </head>
 <body class="modal-open">
@@ -1029,7 +1074,8 @@
             function openSplash() {
                 splash.classList.remove('hidden');
                 document.body.classList.add('modal-open');
-                closeBtn.focus();
+                splash.querySelector('.splash-modal').scrollTop = 0;
+                closeBtn.focus({ preventScroll: true });
             }
 
             try {
