@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="dr. Clemente"><title>Mitch Mitchell Score</title>
+  <style>
+:root{--ink:#172e2c;--muted:#586d6a;--primary:#096452;--line:#dce4df;--gold:#e4c081;--paper:#f3f5f2;--deep:#0f302d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit;border:1px solid #cbd7d1;border-radius:8px;background:white;padding:9px 13px;min-width:0}
+button,summary{cursor:pointer;font-weight:600}
+button{transition:background .15s,border-color .15s;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px}
+button:hover{background:#e8f1ec;border-color:#94b4a8}
+:focus-visible{outline:3px solid #36b69966;outline-offset:2px}
+input:focus,select:focus{border-color:var(--primary)}
+.btn-primary,.segmented .active,.btn-primary:hover{background:var(--primary);color:white;border-color:transparent}
+.btn-primary:hover{background:#064a40}
+svg{width:18px;height:18px;flex-shrink:0;vertical-align:middle}
+header{background:var(--deep);color:#fff}
+.wrap{width:min(1520px,94%);margin:auto}
+.bar,.actions,nav,.brand,.card-header,.spread,.hint-bar,.intro,.stats,.segmented,.legend,.pair-edit-row{display:flex;align-items:center;gap:10px}
+.bar,.card-header,.spread,.intro,.hint-bar{justify-content:space-between}
+.bar{min-height:76px;gap:24px}
+.brand{font:normal 29px Georgia,serif;letter-spacing:-1px}
+.brand svg{height:40px;width:40px;color:var(--gold)}
+nav{margin-right:auto;gap:6px;align-self:stretch}
+nav button,header .actions button{color:#d5e3de;background:transparent;border:0}
+nav button{border-radius:0;border-bottom:3px solid transparent;padding:4px 15px 1px}
+nav button.active{border-color:var(--gold);color:white;background:#ffffff0b}
+header button:hover{background:#ffffff12;color:white}
+header #backup{background:#f1d39c;color:#243933}
+header #backup:hover{background:#ffe5b6}
+.intro{padding:30px 0 24px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font:normal 37px/1.2 Georgia,serif;letter-spacing:-1px}h2{font-size:20px;letter-spacing:-.4px}h3{font-size:16px}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.55px;font-weight:700;color:var(--primary);margin-bottom:5px}
+.stats{gap:0}.stats div{padding:0 25px;border-left:1px solid #cdd9d2;display:grid;gap:2px}.stats div:first-child{border:0}.stats div:last-child{padding-right:0}
+.stats b{font-size:22px;font-weight:600;line-height:1.2}
+.stats span,label,small,.hint-bar,#boardNote,.legend,footer,.sub{color:var(--muted);font-size:13px}
+.card,aside,.sheet{border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:0 3px 6px #19382d04,0 1px 2px #19382d05;min-width:0}
+#entry-card{display:grid;grid-template-columns:265px minmax(0,1fr);gap:20px;align-items:start}
+aside{padding:21px;position:sticky;top:12px}
+#progress{height:6px;margin:12px 0;background:#e6ede8;border-radius:9px;overflow:hidden}
+#progress i{display:block;background:var(--primary);height:100%;transition:width .2s}
+#done{color:var(--primary);font-weight:700}
+.board-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:44vh;overflow:auto;padding:4px;margin:14px -4px 10px}
+.board-pill{padding:0;height:41px;border-color:var(--line);background:#fafbf9;font-size:14px;position:relative}
+.board-pill.partial:after,.legend i{content:"";height:7px;width:7px;border-radius:50%;background:#c2842f;display:inline-block}
+.board-pill.partial:after{position:absolute;bottom:4px;right:4px}
+.board-pill.full,.legend i.full{background:#d7eee3;color:#075b48;border-color:#b6dfcf}
+.board-pill.active{color:#fff;background:#105a4d;border-color:#105a4d}
+.legend{font-size:12px;gap:6px}.legend i.full{border:1px solid #80bba5;margin-left:10px}
+#nextMissing{width:100%;margin-top:20px;color:var(--primary)}
+#jump{display:flex;gap:6px;margin-top:14px}#jump input{width:100%}
+.card-header,.hint-bar{padding:19px 22px;gap:12px;flex-wrap:wrap}
+#board-title{font:normal 27px Georgia,serif;letter-spacing:-.5px}
+#board-top-badge,#config-summary-badge,.status{background:#edf4ef;color:#275f50;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:600}
+.table-wrap{overflow:auto;max-height:66vh}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+th,td{padding:14px 12px;border-bottom:1px solid #e6ebe7}
+th{position:sticky;top:0;z-index:1;background:#f6f8f6;border-top:1px solid var(--line);color:#546762;font-weight:600;font-size:12px;white-space:nowrap}
+tbody tr:hover,tbody tr:focus-within{background:#f8fbf8}
+.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}
+.num-cell{white-space:nowrap;font-weight:600;font-size:13px}
+td:last-child,th:last-child{padding-right:22px}
+#board-rows td:first-child strong{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:9px;background:#f0f3f1;font-weight:600}
+.ns-tag,.eo-tag{font-weight:600;overflow-wrap:anywhere;display:inline-block;min-width:66px}
+.ns-tag{color:#096352}.eo-tag{color:#375d91}
+.score-input{width:105px;text-align:center;padding:8px 4px;font-size:17px;font-weight:600;appearance:textfield;border-color:#c0cec7}
+.score-input::-webkit-inner-spin-button{appearance:none}
+.score-input:not(:placeholder-shown){background:#f2faf6;border-color:#8abaac;color:#075a48}
+.score-tools{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:4px}
+.detail{border:0;background:none;color:#146353;font-size:12px;padding:3px 6px;font-weight:600}
+.awardBtn{color:#825415}
+.detail:hover{background:#e8f1ec}
+#board-rows td:nth-child(4){min-width:195px}
+#board-rows td:nth-child(4)>strong{font-size:12px}
+.hint-bar{font-size:12px;padding:14px 20px}
+.btn-danger{color:#a63f39;border-color:#efd9d5;background:#fff}.btn-danger:hover{background:#fff1ed}
+#config-card,#standings-card{padding:24px}
+.card>.card-header{padding:0 0 22px}
+.config-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end}
+.field:last-child{grid-column:1/-1}
+.field label,#edit label{display:block;font-weight:600}
+.field input,.field select,#edit select,#edit input{display:block;width:100%;margin-top:6px;background:white;color:var(--ink)}
+details{padding:18px 0;border-top:1px solid var(--line)}
+.pair-names-grid,.split-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:15px}
+.pair-edit-row input{width:100%}
+.rank-box{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rank-box-title{padding:15px 18px;font-weight:600;background:#eff7f3;color:var(--primary)}
+.eo-box .rank-box-title{background:#eef4fc;color:#375d91}
+.first-place{background:#fff9eb}
+.segmented{background:#eef2ef;padding:4px;border-radius:10px;gap:4px}.segmented button:not(.active){background:none;border-color:transparent}
+.actions,.segmented{flex-wrap:wrap}
+footer{padding:20px 0 30px;font-size:12px}
+#archiveStatus:not(:empty),#storageStatus:not(:empty),.env-warning{padding:12px 16px;background:#fff6dd;margin-bottom:12px;border-radius:9px}
+.toast-bar{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);border-radius:10px;background:var(--deep);color:white;padding:13px 22px;display:none;z-index:5}
+.toast-bar.show{display:block}
+#edit{color:var(--ink);border:0;margin:auto;padding:26px;border-radius:17px;width:min(460px,94vw);box-shadow:0 18px 90px #0a231f4d}
+#edit::backdrop{background:#092b2788;backdrop-filter:blur(3px)}
+#edit label{margin:10px 0}
+#contract{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#award p{color:var(--muted);font-size:13px}
+#preview{padding:14px;background:#eaf5ee;border-radius:8px;color:#085543;font-weight:600;margin:18px 0}
+#edit [aria-invalid=true]{border-color:#b84836}
+#commitScore{width:60%}
+@media(min-width:1220px){#board-rows td:nth-child(4){padding:11px 6px}}
+@media(max-width:1120px){.bar{flex-wrap:wrap;gap:4px;padding-top:12px}nav{order:3;width:100%;height:50px}#entry-card{grid-template-columns:210px minmax(0,1fr);gap:12px}aside{padding:14px}.board-nav{gap:5px}.legend{flex-wrap:wrap}.config-grid{grid-template-columns:1fr 1fr}.split-grid{grid-template-columns:1fr}td,th{padding:10px 7px}}
+@media(max-width:900px){#entry-card{display:block}aside{position:static;margin-bottom:12px}.board-nav{grid-template-columns:repeat(auto-fill,minmax(40px,1fr));max-height:103px}#nextMissing{width:auto;margin-top:8px}#jump{max-width:230px}.intro{padding:17px 0}h1{font-size:30px}.stats div{padding:0 12px}.stats div:first-child{padding-left:0}.stats b{font-size:18px}.card-header{padding:15px}}
+@media(max-width:650px){.brand{font-size:22px}.brand svg{width:28px}.bar .actions button{font-size:12px;padding:8px}.bar .actions svg,nav svg{display:none}.bar .actions{gap:2px}nav{justify-content:space-between}nav button{padding:3px 5px;font-size:12px}.config-grid,.pair-names-grid{grid-template-columns:1fr}#config-card,#standings-card{padding:13px}.stats{width:100%;justify-content:space-between}.stats div{padding:0 7px}.stats span{font-size:11px}footer{flex-wrap:wrap}#entry-card thead{display:none}#entry-card table,#board-rows{display:block}#board-rows tr{display:grid;grid-template-columns:1fr 1fr 1.35fr;padding:12px 6px;border-top:1px solid var(--line);align-items:center}#board-rows td{padding:5px;border:0;text-align:center;min-width:0;white-space:normal}#board-rows td:nth-child(4){grid-column:1/-1}#board-rows td:before{display:block;color:var(--muted);font-size:11px;font-weight:400}#board-rows td:first-child:before{content:'Tavolo'}#board-rows td:nth-child(2):before{content:'Nord-Sud'}#board-rows td:nth-child(3):before{content:'Est-Ovest'}#board-rows td:nth-child(4):before{content:'Punti NS'}#board-rows td:nth-child(5):before{content:'MP NS'}#board-rows td:nth-child(6):before{content:'MP EO'}#board-rows td:last-child:before{content:'% NS / EO'}#board-rows .detail{padding:8px}.toast-bar{width:90%}}
+@media print{body{background:white}header,footer,#entry-card,#config-card,.actions,.segmented,#archiveStatus,#storageStatus,.toast-bar,.intro{display:none!important}#standings-card[hidden],#standings-card{display:block!important;border:0;box-shadow:none;padding:0}.table-wrap,.rank-box{max-height:none;overflow:visible}.split-grid{display:block}.rank-box{margin-bottom:20px}tr{break-inside:avoid}th{position:static}.wrap{width:100%}}
+header{position:sticky;top:0;z-index:4}
+aside{top:92px}
+#entry-card .sheet{overflow:hidden}
+#entry-card .card-header{background:linear-gradient(100deg,#fff 25%,#f5f9f6);border-bottom:1px solid #ecf1ee;margin-bottom:12px}
+#boardNote{font-size:12px}
+#board-rows td:nth-child(2),#board-rows td:nth-child(3){max-width:215px}
+#board-rows td:focus-within .score-input{border-color:var(--primary)}
+@media(max-width:1120px){aside{top:122px}}
+@media(max-width:900px),(max-height:650px){header{position:static}}
+@media(max-width:650px){#board-rows td:nth-child(2),#board-rows td:nth-child(3){max-width:none}.stats b{font-size:16px}.actions{gap:5px}}
+@media print{#standings-card .card-header .actions{display:none!important}}
+
+.brand{font-size:23px;white-space:nowrap;letter-spacing:-.6px}
+.brand small{display:block;color:var(--gold);font:500 12px/1.6 "Segoe UI",sans-serif;letter-spacing:.35px}
+.by{display:none}
+@media(max-width:1210px){.bar{flex-wrap:wrap;gap:4px;padding-top:12px}nav{order:3;width:100%;height:50px}aside{top:122px}}
+@media(max-width:650px){.brand{font-size:19px}.bar{justify-content:center}.bar .actions{margin-left:auto}}
+@media print{.by{display:block;font:12px sans-serif;margin-top:5px}}
+select,#edit select,.field select{height:42px;padding:0 10px;font-size:14px;line-height:normal}select,#edit select,.field select{appearance:none;line-height:20px;padding:8px 26px 8px 10px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1L6 6 11 1' fill='none' stroke='%23165b4f' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center}</style>
+</head><body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 42 46" aria-hidden="true"><rect x="4" y="2" width="34" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="currentColor" d="M21 9C19 14 10 18 10 24A6 6 0 0 0 20 28L17 35H25L22 28A6 6 0 0 0 32 24C32 18 23 14 21 9Z"/></svg><div>Mitch Mitchell Score<small>Autore · dr. Clemente</small></div></div>
+<nav aria-label="Sezioni"><button id="nav-entry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4H21V20H3ZM3 10H21M9 10V20M3 15H21"/></svg>Risultati</button><button id="nav-standings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V12H9V20M9 20V4H15V20M15 20V9H20V20M2 20H22"/></svg>Classifiche</button><button id="nav-config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7H7M11 7H21M3 17H13M17 17H21M7 4H11V10H7ZM13 14H17V20H13Z"/></svg>Configurazione</button></nav>
+<div class="actions"><button id="loadFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V5H10L12 8H21V11M3 19L6 11H22L19 19Z"/></svg>Apri JSON</button><input hidden type="file" id="restore" accept=".json,application/json"><button id="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3V15M7 10L12 15L17 10M4 15V20H20V15"/></svg>Salva JSON</button></div></div></header>
+  <main class="wrap"><div class="intro"><div><div class="kicker">Torneo a coppie &nbsp; / &nbsp; Matchpoint</div><h1 id="pageTitle">Registro di gara</h1></div>
+<div class="stats"><div><span>Tavoli</span><b id="tables"></b></div><div><span>Coppie</span><b id="pairs"></b></div><div><span>Smazzate</span><b id="boards"></b></div><div><span>Top teorico</span><b id="max"></b></div></div></div>
+
+    <!-- DIAGNOSTICA AMBIENTE DI ESECUZIONE (nascosta automaticamente appena JS si avvia) -->
+    <div class="env-warning" id="js-env-warning">
+      <strong>⚠️ JavaScript disabilitato o bloccato dal visualizzatore corrente</strong>
+      Stai aprendo questo file dentro un'anteprima integrata (es. anteprima file scaricati o app mobile) che blocca l'esecuzione degli script.
+      Salva il file sul disco e aprilo direttamente con un browser web (<strong>Google Chrome, Microsoft Edge, Safari o Firefox</strong>) per attivare tutti i pulsanti e i calcoli automatici.
+    </div>
+
+    <div role="status" id="archiveStatus" style="white-space:pre-line;color:#164964"></div>
+<div role="alert" id="storageStatus" style="color:#932b19"></div>
+<!-- 1. CONFIGURAZIONE TORNEO -->
+    <section class="card" id="config-card">
+      <div class="card-header">
+        <h2>Parametri di gara</h2>
+        <span class="badge-top" id="config-summary-badge">4 Tavoli • 16 Smazzate • Top: 6 MP</span>
+      </div>
+
+      <div class="config-grid">
+        <div class="field">
+          <label for="num-tables">Numero di Tavoli (2 – 200)</label>
+          <input type="number" id="num-tables" min="2" max="200" value="4" />
+        </div>
+        <div class="field">
+          <label for="boards-per-round">Smazzate per Turno</label>
+          <select id="boards-per-round">
+            <option value="1">1 Smazzata / Turno</option>
+            <option value="2">2 Mani / Turno</option>
+            <option value="3">3 Mani / Turno</option>
+            <option value="4" selected>4 Mani / Turno</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="default-view">Modalità Classifica</label>
+          <select id="default-view">
+            <option value="split">Due Linee (Nord-Sud / Est-Ovest)</option>
+            <option value="unified">Classifica Unica Generale</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="arrow-switch">Inversione delle linee</label>
+          <select id="arrow-switch">
+            <option value="no" selected>No (Mitchell Standard)</option>
+            <option value="yes">Sì, ultimo gruppo di mani</option>
+          </select>
+        </div>
+        <div class="field">
+          <button type="button" class="btn btn-primary" id="btn-init">Applica Configurazione</button>
+        </div>
+      </div>
+
+      <details style="margin-top: 14px;">
+        <summary>Nomi delle coppie</summary>
+        <div class="pair-names-grid" id="pair-names-container"></div>
+      </details>
+<div class="actions"><button id="btn-demo">Carica esempio</button><button class="btn-danger" id="btn-reset-all">Azzera tutti i risultati</button></div></section>
+<section id="entry-card">
+<aside><div class="spread"><h3>Smazzate</h3><span id="done"></span></div><div id="progress"><i id="fill"></i></div><div id="registered" class="sub"></div>
+<div class="board-nav" id="board-pills"></div><div class="legend"><i></i>Parziale<i class="full"></i>Completa</div>
+<form id="jump"><input type="number" id="go" min="1" required placeholder="N. smazzata" aria-label="Numero smazzata"><button>Vai</button></form>
+<button id="nextMissing">Prossima incompleta →</button></aside>
+<div class="sheet"><div class="card-header"><div><div class="kicker" id="turn"></div><h2 id="board-title"></h2></div>
+<div class="actions"><span id="board-top-badge"></span><button id="btn-prev-board" aria-label="Precedente">←</button><button id="btn-next-board" aria-label="Successiva">→</button></div></div>
+      <p id="boardNote" style="margin:0 22px 14px;color:#43635a" role="status"></p><div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="text-center">Tavolo</th>
+              <th class="text-center">Coppia NS</th>
+              <th class="text-center">Coppia EO</th>
+              <th class="text-center">Punteggio NS</th>
+              <th class="text-right">MP NS</th>
+              <th class="text-right">MP EO</th>
+              <th class="text-right">% NS / EO</th>
+            </tr>
+          </thead>
+<tbody id="board-rows"></tbody></table></div>
+<div class="hint-bar"><span>Punti dal lato NS · 0 per passo generale · Invio per il tavolo successivo</span><button id="btn-clear-board" class="btn-danger">Azzera mano</button></div></div></section>
+<section class="card" id="standings-card"><div class="card-header"><h2>Classifiche <span class="by">Mitch Mitchell Score · dr. Clemente</span></h2><div class="segmented"><button id="btn-view-split">Due linee</button><button id="btn-view-unified">Unica</button></div><div class="actions"><button id="btn-export-csv">Esporta CSV</button><button id="btn-print" class="btn-primary">Stampa classifica</button></div></div><p class="sub" id="rankStatus"></p><div id="standings-container"></div></section>
+<footer class="spread"><span>Mitch Mitchell Score &nbsp; / &nbsp; 09 &nbsp; · &nbsp; Modalità offline</span><span id="saveLabel"></span></footer></main>
+<div class="toast-bar" role="status" id="toast-bar"></div>
+  <dialog id="edit"><form id="entry">
+<h2 id="titleEdit"></h2>
+<label>Tipo di risultato<select id="kind"><option>Contratto</option><option>Arbitrale</option><option>Passo generale</option><option>Cancella risultato</option></select></label>
+<section id="contract">
+<label>Livello<select id="level"></select></label><label>Denominazione<select id="suit"><option>♣</option><option>♦</option><option>♥</option><option>♠</option><option>SA</option></select></label>
+<label>Dichiarante<select id="side"><option>Nord</option><option>Est</option><option>Sud</option><option>Ovest</option></select></label>
+<label>Contro<select id="dbl"><option>Nessuno</option><option>X</option><option>XX</option></select></label>
+<label>Prese totali<select id="taken"></select></label>
+<label>In zona<select id="zone"><option>Nessuno</option><option>NS</option><option>EO</option><option>Tutti</option></select></label>
+</section>
+<section id="award"><p>Inserisci valori da 0 a 100 per NS ed EO, anche con la virgola. La somma può essere diversa da 100. M+ sale alla media dei risultati ordinari se superiore al 60%. M− scende alla media se inferiore al 40%.</p>
+<div id="lines"></div></section>
+<p id="preview" aria-live="polite"></p><button type="button" id="commitScore" class="btn btn-primary">Applica</button> <button type="button" class="btn btn-outline" id="cancelEdit">Annulla</button>
+</form></dialog>
+<script>
+    (function () {
+      'use strict';
+
+      /* 1. Rimuovi immediatamente il banner di avviso JS */
+      var envWarn = document.getElementById('js-env-warning');
+      if (envWarn) {
+        envWarn.style.display = 'none';
+      }
+
+      /* 2. Error Boundary globale per diagnostica immediata */
+      window.onerror = function (msg, url, lineNo) {
+        if (envWarn) {
+          envWarn.style.display = 'block';
+          envWarn.innerHTML = '<strong>⚠️ Errore di esecuzione rilevato:</strong> ' + String(msg) + ' (riga ' + lineNo + ')';
+        }
+        return false;
+      };
+
+      var STORAGE_KEY = 'bridge_mitchell_state_v8';
+      var toastTimer = null;
+      var isBooted = false;
+
+      var state = {
+        numTables: 4,
+        boardsPerRound: 4,
+        totalBoards: 16,
+        currentBoard: 1,
+        viewMode: 'split',
+        arrowSwitch: 'no',
+        nsNames: {},
+        eoNames: {},
+        scores: {}
+      };
+
+      function findAncestorWithAttr(el, attrName) {
+        while (el && el !== document) {
+          if (el.getAttribute && el.getAttribute(attrName) !== null) {
+            return el;
+          }
+          el = el.parentNode;
+        }
+        return null;
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast-bar');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = 'toast-bar show';
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.className = 'toast-bar';
+        }, 2400);
+      }
+
+      function saveState() {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            el('storageStatus').textContent='';el('saveLabel').textContent='Salvato sul dispositivo · '+new Date().toLocaleTimeString('it-IT');return true;
+          }
+        } catch (e) {}
+        el('saveLabel').textContent='Salva una copia JSON';el('storageStatus').textContent='Salvataggio locale non disponibile. Usa Salva JSON prima di chiudere.';
+        return false;
+      }
+
+      function loadState() {
+        try {
+          if (!window.localStorage) return;
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed.numTables === 'number') {
+              state.numTables = parsed.numTables;
+              state.boardsPerRound = parsed.boardsPerRound || 4;
+              state.totalBoards = state.numTables * state.boardsPerRound;
+              state.currentBoard = parsed.currentBoard || 1;
+              state.viewMode = parsed.viewMode || 'split';
+              state.arrowSwitch = parsed.arrowSwitch || 'no';
+              state.nsNames = parsed.nsNames || {};
+              state.eoNames = parsed.eoNames || {};
+              state.scores = parsed.scores || {};
+
+              document.getElementById('num-tables').value = state.numTables;
+              document.getElementById('boards-per-round').value = state.boardsPerRound;
+              document.getElementById('default-view').value = state.viewMode;
+              document.getElementById('arrow-switch').value = state.arrowSwitch;
+            }
+          }
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getPairingsForBoard(boardNum) {
+        var T = state.numTables;
+        var B = state.boardsPerRound;
+        var round = Math.floor((boardNum - 1) / B);
+        var isLastRound = (round === T - 1);
+        var doSwitch = (state.arrowSwitch === 'yes' && isLastRound);
+
+        var pairings = [];
+        for (var t = 1; t <= T; t++) {
+          var eoPair = (((t - 1 - round) % T) + T) % T + 1;
+          pairings.push({
+            table: t,
+            nsPair: t,
+            eoPair: eoPair,
+            switched: doSwitch
+          });
+        }
+        return pairings;
+      }
+
+      function applyConfiguration(preserveScores, notify) {
+        var rawTables = parseInt(document.getElementById('num-tables').value, 10);
+        var numTables = isNaN(rawTables) ? 4 : Math.max(2, Math.min(200, rawTables));
+        document.getElementById('num-tables').value = numTables;
+
+        var rawBoards = parseInt(document.getElementById('boards-per-round').value, 10);
+        var boardsPerRound = isNaN(rawBoards) ? 4 : rawBoards;
+
+        var viewMode = document.getElementById('default-view').value || 'split';
+        var arrowSwitch = document.getElementById('arrow-switch').value || 'no';
+
+        state.numTables = numTables;
+        state.boardsPerRound = boardsPerRound;
+        state.totalBoards = numTables * boardsPerRound;
+        state.viewMode = viewMode;
+        state.arrowSwitch = arrowSwitch;
+
+        if (state.currentBoard > state.totalBoards || state.currentBoard < 1) {
+          state.currentBoard = 1;
+        }
+
+        if (!preserveScores) {
+          state.scores = {};
+        }
+
+        for (var i = 1; i <= numTables; i++) {
+          if (!state.nsNames[i]) state.nsNames[i] = 'Coppia NS ' + i;
+          if (!state.eoNames[i]) state.eoNames[i] = 'Coppia EO ' + i;
+        }
+
+        renderPairNameInputs();
+        setStandingsView(state.viewMode, false);
+        renderAll();
+        saveState();
+
+        if (notify) {
+          showToast('Configurazione aggiornata: ' + numTables + ' tavoli, ' + state.totalBoards + ' smazzate');
+        }
+      }
+
+      function renderPairNameInputs() {
+        var container = document.getElementById('pair-names-container');
+        var html = '';
+        for (var i = 1; i <= state.numTables; i++) {
+          var nsVal = escapeHtml(state.nsNames[i] || ('Coppia NS ' + i));
+          var eoVal = escapeHtml(state.eoNames[i] || ('Coppia EO ' + i));
+          html +=
+            '<div class="pair-edit-row">' +
+              '<span class="ns-tag">NS ' + i + ':</span>' +
+              '<input type="text" data-line="NS" data-pair="' + i + '" value="' + nsVal + '" />' +
+            '</div>' +
+            '<div class="pair-edit-row">' +
+              '<span class="eo-tag">EO ' + i + ':</span>' +
+              '<input type="text" data-line="EO" data-pair="' + i + '" value="' + eoVal + '" />' +
+            '</div>';
+        }
+        container.innerHTML = html;
+      }
+
+      const el=id=>document.getElementById(id), idx=id=>el(id).selectedIndex;
+function bridge([l,s,d,x,t,z]){
+ let eo=d%2,v=z===3||z===eo+1,unit=s<2?20:30,base=(l*unit+(s===4?10:0))*2**x,k=t-l-6,a=-k;
+ let score=k>=0?base+(base>=100?(v?500:300):50)+(l===6?(v?750:500):l===7?(v?1500:1000):0)+[0,50,100][x]+k*(x?(v?200:100)*x:unit)
+ :-(x?x*(v?300*a-100:100+200*Math.min(2,a-1)+300*Math.max(0,a-3)):a*(v?100:50));
+ return eo?-score:score;
+}
+function ordinary(v){return typeof v==='number'?v:v&&v.c?bridge(v.c):null}
+function percent(a,m){return a==='+'?Math.max(60,m):a==='-'?Math.min(40,m):a}
+function computeBoardMatchpoints(b,means={}){
+ let r=rawBoard(b),pairs=getPairingsForBoard(b);
+ if(!r.top && pairs.some(p=>state.scores[b]?.[p.table]?.a)) r.top=2*(state.numTables-1);
+ for(let p of pairs){
+ let a=state.scores[b]?.[p.table]?.a;
+ if(!a)continue;
+ let ns='n'+p.nsPair,eo='e'+p.eoPair;
+ if(p.switched)[ns,eo]=[eo,ns];
+ function avg(key){
+ if(!means.ready){
+ for(let j=1;j<=state.totalBoards;j++){
+ if(!state.scores[j])continue;
+ const rows=rawBoard(j).results;
+ for(const q of getPairingsForBoard(j)){
+ const row=rows[q.table];
+ if(!row||!row.top)continue;
+ const n=means['n'+q.nsPair]??={sum:0,max:0},e=means['e'+q.eoPair]??={sum:0,max:0};
+ n.sum+=q.switched?row.mpEo:row.mpNs;
+ e.sum+=q.switched?row.mpNs:row.mpEo;
+ n.max+=row.top;e.max+=row.top;
+ }
+ }
+ means.ready=true;
+ }
+ return means[key]?100*means[key].sum/means[key].max:50
+ }
+ let u=percent(a[0],avg(ns)),w=percent(a[1],avg(eo));
+ r.results[p.table]={mpNs:r.top*u/100,mpEo:r.top*w/100,pctNs:u,pctEo:w,top:r.top}
+ }
+ return r
+}
+function bindExtra(){
+ for(let i=1;i<=7;i++)el('level').add(new Option(i,i));
+ for(let i=0;i<=13;i++)el('taken').add(new Option(i,i));
+ for(let id of ['NS','EO'])el('lines').insertAdjacentHTML('beforeend','<label for="'+id+'">'+(id==='NS'?'Nord-Sud':'Est-Ovest')+' (%)</label><select id="'+id+'"><option value="f">Percentuale manuale</option><option value="+">M+ · 60% minimo</option><option value="50">Media · 50%</option><option value="-">M− · 40% massimo</option></select><input aria-label="'+id+' percentuale" id="f'+id+'" type="text" inputmode="decimal" placeholder="Es. 62,5" autocomplete="off">');
+ let table,editBoard;
+ function read(){
+ let k=idx('kind');
+ el('contract').hidden=k!==0;el('award').hidden=k!==1;
+ let invalid=[];
+ let a=['NS','EO'].map(id=>{
+ let f=el('f'+id),v=el(id).value;
+ f.disabled=f.hidden=k!==1||v!=='f';
+ let str=f.value.trim().replace(/\s*%$/,'').replace(',','.');
+ let n=Number(str);
+ let bad=!f.disabled&&(!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(str)||!Number.isFinite(n)||n>100);
+ f.setAttribute('aria-invalid',String(bad));
+ if(bad)invalid.push(id);
+ return v==='f'?n:v==='50'?50:v
+ });
+ if(invalid.length){
+ el('preview').textContent='Inserisci una percentuale da 0 a 100 per '+invalid.join(' e ')+'.';
+ return undefined
+ }
+ let summary=a.map((n,i)=>(i?'EO ':'NS ')+(typeof n==='number'?String(n).replace('.',',')+'%':'M'+n)).join('  ·  ');
+ let c=[idx('level')+1,...['suit','side','dbl','taken','zone'].map(idx)];
+ el('preview').textContent=['Punti NS • '+bridge(c),summary,'Punti NS • 0','Il tavolo resterà vuoto'][k];
+ return [{c},{a},0,null][k]
+ }
+ el('board-rows').onclick=e=>{
+ let btn=e.target.closest('.detail');if(!btn)return;
+ editBoard=state.currentBoard;table=+btn.dataset.t;let b=state.currentBoard,v=state.scores[b]?.[table];
+ el('titleEdit').textContent='Mano '+b+' · Tavolo '+table;
+ el('kind').selectedIndex=(btn.dataset.award||v?.a)?1:v===0?2:0;
+ let c=v?.c||[4,3,0,0,10,+('0123123023013012'[(b-1)%16])];
+ ['level','suit','side','dbl','taken','zone'].forEach((id,i)=>el(id).selectedIndex=c[i]-(i===0?1:0));
+ ['NS','EO'].forEach((id,i)=>{let n=v?.a?.[i]??'';el(id).value=typeof n==='number'||n===''?'f':n;el('f'+id).value=typeof n==='number'?String(n).replace('.',','):''});
+ read();el('edit').showModal();if(!el('fNS').disabled)el('fNS').focus()
+ };
+ el('entry').oninput=el('entry').onchange=read;el('cancelEdit').onclick=()=>el('edit').close();
+ function commit(e){
+ e.preventDefault();
+ const result=read();
+ if(result===undefined){el('entry').querySelector('[aria-invalid=true]').focus();return}
+ if(!table||editBoard!==state.currentBoard)return;
+ const row=state.scores[editBoard]??={},old=row[table];
+ try{
+ row[table]=result;
+ renderAll();
+ saveState();
+ el('edit').close();
+ showToast('Mano '+editBoard+' · Tavolo '+table+(result===null?' · Cancellato':' · Risultato applicato'));
+ }catch(err){
+ row[table]=old;
+ el('preview').textContent='Aggiornamento non completato. '+err.message;
+ renderAll()
+ }
+ }
+ el('commitScore').onclick=commit;
+ el('entry').onsubmit=commit;
+ el('entry').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')commit(e)};
+ el('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));a.download='Mitch_Mitchell_Score-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+ el('restore').onchange=async e=>{
+ let file=e.target.files[0];e.target.value='';if(!file)return;
+ try{
+ let o=JSON.parse((await file.text()).replace(/^\uFEFF/,'')),int=(n,l,h)=>Number.isInteger(n)&&n>=l&&n<=h,T=o.numTables,B=o.boardsPerRound;
+ function check(x,msg){if(!x)throw Error(msg||'Dati non validi')}
+ function entries(x,n,label){
+ check(x&&Object.getPrototypeOf(x)===Object.prototype,label+' mancanti o non validi');
+ for(let k of Object.keys(x))check(String(+k)===k&&int(+k,1,n),label+' · indice non valido '+k);
+ return Object.entries(x)
+ }
+ check(int(T,2,200)&&int(B,1,4),'Servono 2–200 tavoli e 1–4 smazzate per turno');
+ o.currentBoard??=1;o.viewMode??='split';o.arrowSwitch??='no';o.nsNames??={};o.eoNames??={};
+ check(int(o.currentBoard,1,T*B)&&['split','unified'].includes(o.viewMode)&&['yes','no'].includes(o.arrowSwitch),'Mano corrente, vista o inversione non valida');
+ for(let m of [o.nsNames,o.eoNames])for(let [id,name] of entries(m,200,'Nomi'))check(typeof name==='string','Nome non valido alla coppia '+id);
+ let count=0,awards=0,excluded=0;
+ for(let [b,board] of entries(o.scores,800,'Mani')){
+ for(let [t,v] of entries(board,200,'Tavoli della mano '+b)){
+ check(v===null||Number.isSafeInteger(v)||(v&&Object.keys(v).length===1&&((Array.isArray(v.a)&&v.a.length===2&&v.a.every(n=>['+','-'].includes(n)||Number.isFinite(n)&&n>=0&&n<=100))||(Array.isArray(v.c)&&v.c.length===6&&v.c.every((n,i)=>int(n,i?0:1,[7,4,3,2,13,3][i]))))),'Risultato non valido alla mano '+b+', tavolo '+t);
+ if(+b>T*B||+t>T){if(v!==null)excluded++;delete board[t];continue}
+ if(v!==null){count++;if(v.a)awards++}
+ }
+ if(+b>T*B)delete o.scores[b]
+ }
+ let summary=T+' tavoli · '+T*B+' mani · '+count+' risultati · '+awards+(awards===1?' arbitrale':' arbitrali')+' · apertura mano '+o.currentBoard;
+ if(excluded)summary+=' · '+excluded+' risultati fuori configurazione esclusi dal caricamento. Conserva il file originale.';
+ if(!confirm(summary+'\nSostituire il torneo corrente?')){el('archiveStatus').textContent='Importazione annullata.';return}
+ const previous=state;
+ function install(data){
+ state=data;el('num-tables').value=data.numTables;el('boards-per-round').value=data.boardsPerRound;
+ el('default-view').value=data.viewMode;el('arrow-switch').value=data.arrowSwitch;
+ applyConfiguration(true,false)
+ }
+ try{install(o);page('entry');renderBoardPills()}catch(err){install(previous);throw err}
+ el('archiveStatus').textContent='Ultima importazione · '+(file.name||'JSON')+' · '+summary;
+ showToast('JSON applicato · '+count+' risultati');
+ }catch(err){el('archiveStatus').textContent='JSON non applicato. '+err.message;showToast('Errore di importazione')}
+
+ }
+}
+
+function rawBoard(boardNum) {
+        var boardScores = state.scores[boardNum] || {};
+        var validEntries = [], awards=0;
+
+        for (var t = 1; t <= state.numTables; t++) {
+          if(boardScores[t]?.a)awards++; var val = ordinary(boardScores[t]);
+          if (val !== undefined && val !== null && val !== '' && !isNaN(Number(val))) {
+            validEntries.push({ table: t, score: Number(val) });
+          }
+        }
+
+        var n = validEntries.length;
+        var top = 2*Math.max(0,n+awards-1);
+        var results = {};
+
+        validEntries.sort((a,b)=>a.score-b.score);
+        let start=0,end=0;
+        for (var i = 0; i < validEntries.length; i++) {
+          var entry = validEntries[i];
+          if(i===end){
+            start=i;
+            while(end<n && validEntries[end].score===entry.score)end++;
+          }
+          var mpNs=start+end-1;
+          mpNs=(mpNs+1)*(n+awards)/n-1; var mpEo = top - mpNs;
+          var pctNs = top > 0 ? (mpNs / top) * 100 : (n === 1 ? 50 : 0);
+          results[entry.table] = {
+            mpNs: mpNs,
+            mpEo: mpEo,
+            pctNs: pctNs,
+            top: top
+          };
+        }
+
+        return { results: results, top: top, count: n };
+      }
+
+      function page(id){
+ for(const k of ['entry','config','standings']){
+ el(k+'-card').hidden=k!==id;
+ el('nav-'+k).className=k===id?'active':'';
+ }
+ el('pageTitle').textContent={entry:'Registro di gara',standings:'Classifiche',config:'Configurazione'}[id];
+}
+function sizeOf(b){return Object.values(state.scores[b]||{}).filter(v=>v!=null&&v!=='').length}
+function renderBoardPills(){
+ let html='',done=0,total=0;
+ for(let b=1;b<=state.totalBoards;b++){
+ let n=sizeOf(b),full=n===state.numTables,current=state.currentBoard===b;
+ total+=n;if(full)done++;
+ html+='<button type="button" class="board-pill '+(full?'full':n?'partial':'')+(current?' active':'')+'" aria-current="'+current+'" title="Mano '+b+' · '+n+'/'+state.numTables+'" data-board="'+b+'">'+b+'</button>'
+ }
+ const box=el('board-pills'),y=box.scrollTop;
+ box.innerHTML=html;box.scrollTop=y;
+ const active=box.children?.[state.currentBoard-1];
+ if(active&&box.clientHeight){
+ let delta=active.getBoundingClientRect().top-box.getBoundingClientRect().top;
+ if(delta<0||delta+active.offsetHeight>box.clientHeight)box.scrollTop+=delta-box.clientHeight/2
+ }
+ el('done').textContent=done+' / '+state.totalBoards;el('done').title='Smazzate complete';
+ el('registered').textContent=total+' di '+state.numTables*state.totalBoards+' risultati';
+ el('rankStatus').textContent=(done===state.totalBoards?'Tutte le mani complete':'Classifica provvisoria')+' · '+done+' smazzate complete su '+state.totalBoards;
+ el('fill').style.width=100*total/(state.numTables*state.totalBoards)+'%';
+ el('go').max=state.totalBoards;el('jump').hidden=state.totalBoards<=16;
+ el('tables').textContent=state.numTables;el('pairs').textContent=2*state.numTables;el('boards').textContent=state.totalBoards;el('max').textContent=2*(state.numTables-1)+' MP';
+}
+      function selectBoard(b) {
+        state.currentBoard = b;
+        renderBoardPills();
+        renderBoardTable();
+        saveState();
+      }
+
+      function updateBoardCalculationsOnly() {
+        var calc = computeBoardMatchpoints(state.currentBoard);
+        var results = calc.results;
+        var top = calc.top;
+        var maxTheoreticalTop = 2 * (state.numTables - 1);
+        const count=Object.keys(results).length;
+        el('boardNote').textContent=count===1?(top?'Arbitrale applicato al top teorico. I punti saranno ricalcolati con gli altri risultati.':'Risultato registrato. Occorre un secondo risultato per il confronto.'):(count===state.numTables?'Mano completa':count+' risultati su '+state.numTables+' · Classifica provvisoria');
+
+        document.getElementById('board-top-badge').textContent =
+          (Object.keys(results).length<state.numTables?'Provvisorio · '+Object.keys(results).length+'/'+state.numTables+' tavoli · ':'')+(top > 0 ? ('Top Mano: ' + top + ' MP (Max ' + maxTheoreticalTop + ')') : ('Top Teorico: ' + maxTheoreticalTop + ' MP'));
+
+        for (var t = 1; t <= state.numTables; t++) {
+          var res = results[t];
+          var mpNsEl = document.getElementById('mp-ns-' + t);
+          var mpEoEl = document.getElementById('mp-eo-' + t);
+          var pctNsEl = document.getElementById('pct-ns-' + t);
+          if (mpNsEl && mpEoEl && pctNsEl) {
+            if (res) {
+              mpNsEl.textContent = res.mpNs.toFixed(2) + ' MP';
+              mpEoEl.textContent = res.mpEo.toFixed(2) + ' MP';
+              if(!top){mpNsEl.textContent=mpEoEl.textContent='In attesa';pctNsEl.textContent='—'}
+              else pctNsEl.textContent=[res.pctNs,res.pctEo??(100-res.pctNs)].map(n=>n.toLocaleString('it-IT',{maximumFractionDigits:4})+'%').join(' / ');
+            } else {
+              mpNsEl.textContent = '—';
+              mpEoEl.textContent = '—';
+              pctNsEl.textContent = '—';
+            }
+          }
+        }
+      }
+
+      function renderBoardTable() {
+        var b = state.currentBoard;
+        var roundNum = Math.floor((b - 1) / state.boardsPerRound) + 1;
+        var pairings = getPairingsForBoard(b);
+        var switchNote = pairings[0].switched ? ' [Arrow Switch attivo]' : '';
+        document.getElementById('board-title').textContent =
+          'Smazzata ' + b;el('turn').textContent='Turno '+roundNum+' di '+state.numTables+switchNote;
+
+        var boardScores = state.scores[b] || {};
+        var tbody = document.getElementById('board-rows');
+        var html = '';
+
+        for (var i = 0; i < pairings.length; i++) {
+          var p = pairings[i];
+          var val = (boardScores[p.table] !== undefined && boardScores[p.table] !== null) ? boardScores[p.table] : '';
+          var nsName = escapeHtml(state.nsNames[p.nsPair] || ('Coppia NS ' + p.nsPair));
+          var eoName = escapeHtml(state.eoNames[p.eoPair] || ('Coppia EO ' + p.eoPair));
+
+          var nsLabel = p.switched
+            ? '<span class="eo-tag">' + eoName + '</span> <small>(in NS)</small>'
+            : '<span class="ns-tag">' + nsName + '</span>';
+          var eoLabel = p.switched
+            ? '<span class="ns-tag">' + nsName + '</span> <small>(in EO)</small>'
+            : '<span class="eo-tag">' + eoName + '</span>';
+
+          html +=
+            '<tr>' +
+              '<td class="text-center"><strong>' + p.table + '</strong></td>' +
+              '<td class="text-center">' + nsLabel + '</td>' +
+              '<td class="text-center">' + eoLabel + '</td>' +
+              '<td class="text-center">' +
+                (val?.a?'<strong style="color:#135b46">Percentuali applicate</strong>':'<input type="number" step="10" class="score-input" data-table="'+p.table+'" placeholder="±" aria-label="Punti NS tavolo '+p.table+'" '+(val?.a?'disabled':'')+' value="'+(ordinary(val)??'')+'"/>')+
+                '<div class="score-tools"><button class="detail" data-t="'+p.table+'">'+(val?.a?'Arbitrale · NS '+val.a.map(n=>typeof n==='number'?String(n).replace('.',',')+'%':'M'+n).join(' / EO '):val?.c?val.c[0]+['♣','♦','♥','♠','SA'][val.c[1]]+['',' X',' XX'][val.c[3]]+' · '+ 'NESO'[val.c[2]]+' · '+val.c[4]+' prese':'Contratto / Passo')+'</button>'+
+                (val?.a?'':'<button type="button" class="detail awardBtn" data-award="1" data-t="'+p.table+'">Arbitrale %</button>')+'</div>'+
+              '</td>' +
+              '<td class="text-right num-cell" style="color:var(--primary);" id="mp-ns-' + p.table + '">—</td>' +
+              '<td class="text-right num-cell" style="color:var(--muted);" id="mp-eo-' + p.table + '">—</td>' +
+              '<td class="text-right num-cell" id="pct-ns-' + p.table + '">—</td>' +
+            '</tr>';
+        }
+
+        tbody.innerHTML = html;
+        updateBoardCalculationsOnly();
+      }
+
+      function calculateStandingsData() {
+        const means={};
+        var nsStats = {};
+        var eoStats = {};
+
+        for (var i = 1; i <= state.numTables; i++) {
+          nsStats[i] = { id: i, line: 'NS', lineLabel: 'Nord-Sud', name: state.nsNames[i] || ('Coppia NS ' + i), mp: 0, maxMp: 0, boards: 0 };
+          eoStats[i] = { id: i, line: 'EO', lineLabel: 'Est-Ovest', name: state.eoNames[i] || ('Coppia EO ' + i), mp: 0, maxMp: 0, boards: 0 };
+        }
+
+        for (var b = 1; b <= state.totalBoards; b++) {
+          var calc = computeBoardMatchpoints(b,means);
+          var results = calc.results;
+          var top = calc.top;
+          if (top === 0) continue;
+
+          var pairings = getPairingsForBoard(b);
+          for (var j = 0; j < pairings.length; j++) {
+            var p = pairings[j];
+            var res = results[p.table];
+            if (!res) continue;
+
+            if (!p.switched) {
+              nsStats[p.nsPair].mp += res.mpNs;
+              nsStats[p.nsPair].maxMp += top;
+              nsStats[p.nsPair].boards += 1;
+
+              eoStats[p.eoPair].mp += res.mpEo;
+              eoStats[p.eoPair].maxMp += top;
+              eoStats[p.eoPair].boards += 1;
+            } else {
+              eoStats[p.eoPair].mp += res.mpNs;
+              eoStats[p.eoPair].maxMp += top;
+              eoStats[p.eoPair].boards += 1;
+
+              nsStats[p.nsPair].mp += res.mpEo;
+              nsStats[p.nsPair].maxMp += top;
+              nsStats[p.nsPair].boards += 1;
+            }
+          }
+        }
+
+        function finalize(arr) {
+          return arr
+            .map(function (item) {
+              return {
+                id: item.id,
+                line: item.line,
+                lineLabel: item.lineLabel,
+                name: item.name,
+                mp: item.mp,
+                maxMp: item.maxMp,
+                boards: item.boards,
+                pct: item.maxMp > 0 ? (item.mp / item.maxMp) * 100 : 0
+              };
+            })
+            .sort(function (a, b) {
+              return (b.pct - a.pct) || (b.mp - a.mp) || (a.id - b.id);
+            });
+        }
+
+        var nsRaw = [];
+        var eoRaw = [];
+        for (var k = 1; k <= state.numTables; k++) {
+          nsRaw.push(nsStats[k]);
+          eoRaw.push(eoStats[k]);
+        }
+
+        var nsList = finalize(nsRaw);
+        var eoList = finalize(eoRaw);
+        var unifiedList = finalize(nsRaw.concat(eoRaw));
+
+        return { nsList: nsList, eoList: eoList, unifiedList: unifiedList };
+      }
+
+      function setStandingsView(mode, shouldSave) {
+        state.viewMode = mode;
+        document.getElementById('default-view').value = mode;
+        var btnSplit = document.getElementById('btn-view-split');
+        var btnUnified = document.getElementById('btn-view-unified');
+        btnSplit.className = (mode === 'split') ? 'active' : '';
+        btnUnified.className = (mode === 'unified') ? 'active' : '';
+        renderStandings();
+        if (shouldSave) saveState();
+      }
+
+      function buildLineTableHTML(title, boxCls, tagCls, list) {
+        var rowsHtml = '';
+        for (var idx = 0; idx < list.length; idx++) {
+          var row = list[idx];
+          var firstCls = (idx === 0 && row.maxMp > 0) ? ' class="first-place"' : '';
+          rowsHtml +=
+            '<tr' + firstCls + '>' +
+              '<td class="text-center"><strong>' + (idx + 1) + '°</strong></td>' +
+              '<td class="text-left"><span class="' + tagCls + '">' + escapeHtml(row.name) + '</span></td>' +
+              '<td class="text-right num-cell">' + row.mp.toFixed(2) + ' MP</td>' +
+              '<td class="text-right num-cell" style="color:var(--primary); font-weight:700;">' + row.pct.toFixed(2) + '%</td>' +
+            '</tr>';
+        }
+
+        return (
+          '<div class="rank-box ' + boxCls + '">' +
+            '<div class="rank-box-title">' + title + '</div>' +
+            '<div class="table-wrap">' +
+              '<table>' +
+                '<thead>' +
+                  '<tr>' +
+                    '<th class="text-center" style="width:64px;">Pos</th>' +
+                    '<th class="text-left">Coppia</th>' +
+                    '<th class="text-right" style="width:110px;">MP Tot</th>' +
+                    '<th class="text-right" style="width:110px;">Perc. %</th>' +
+                  '</tr>' +
+                '</thead>' +
+                '<tbody>' + rowsHtml + '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderStandings() {
+        var data = calculateStandingsData();
+        var container = document.getElementById('standings-container');
+
+        if (state.viewMode === 'split') {
+          container.innerHTML =
+            '<div class="split-grid">' +
+              buildLineTableHTML('Nord-Sud', 'ns-box', 'ns-tag', data.nsList) +
+              buildLineTableHTML('Est-Ovest', 'eo-box', 'eo-tag', data.eoList) +
+            '</div>';
+        } else {
+          var rowsHtml = '';
+          for (var idx = 0; idx < data.unifiedList.length; idx++) {
+            var row = data.unifiedList[idx];
+            var lineCls = row.line === 'NS' ? 'ns-tag' : 'eo-tag';
+            var firstCls = (idx === 0 && row.maxMp > 0) ? ' class="first-place"' : '';
+            rowsHtml +=
+              '<tr' + firstCls + '>' +
+                '<td class="text-center"><strong>' + (idx + 1) + '°</strong></td>' +
+                '<td class="text-left"><span class="' + lineCls + '">' + escapeHtml(row.name) + '</span></td>' +
+                '<td class="text-center"><span class="' + lineCls + '">' + row.lineLabel + '</span></td>' +
+                '<td class="text-right num-cell">' + row.mp.toFixed(2) + ' / ' + row.maxMp + '</td>' +
+                '<td class="text-right num-cell" style="color:var(--primary); font-weight:700;">' + row.pct.toFixed(2) + '%</td>' +
+              '</tr>';
+          }
+
+          container.innerHTML =
+            '<div class="rank-box unified-box">' +
+              '<div class="rank-box-title">Tutte le coppie</div>' +
+              '<div class="table-wrap">' +
+                '<table>' +
+                  '<thead>' +
+                    '<tr>' +
+                      '<th class="text-center" style="width:70px;">Pos</th>' +
+                      '<th class="text-left">Coppia</th>' +
+                      '<th class="text-center" style="width:130px;">Linea</th>' +
+                      '<th class="text-right" style="width:140px;">MP Tot</th>' +
+                      '<th class="text-right" style="width:130px;">Perc. %</th>' +
+                    '</tr>' +
+                  '</thead>' +
+                  '<tbody>' + rowsHtml + '</tbody>' +
+                '</table>' +
+              '</div>' +
+            '</div>';
+        }
+      }
+
+      function renderAll() {
+        var maxTop = 2 * (state.numTables - 1);
+        document.getElementById('config-summary-badge').textContent =
+          state.numTables + ' Tavoli • ' + state.totalBoards + ' Smazzate • Top: ' + maxTop + ' MP';
+        renderBoardPills();
+        renderBoardTable();
+        renderStandings();
+      }
+
+      function loadDemoData() {
+        document.getElementById('num-tables').value = 4;
+        document.getElementById('boards-per-round').value = 4;
+        applyConfiguration(false, false);
+
+        state.scores = {
+          1: { 1: 420, 2: 450, 3: -50, 4: 170 },
+          2: { 1: -140, 2: 100, 3: -140, 4: -170 },
+          3: { 1: 600, 2: 630, 3: 600, 4: -100 },
+          4: { 1: -420, 2: -450, 3: 50, 4: -420 }
+        };
+        state.currentBoard = 1;
+        renderAll();
+        saveState();
+        showToast('Dati demo caricati (4 smazzate su 4 tavoli)');
+      }
+
+      function exportCSV() {
+        var data = calculateStandingsData();
+        var csv = '\uFEFF';
+        if (state.viewMode === 'unified') {
+          csv += 'Posizione;Coppia;Linea;MP Totali;MP Massimi;Percentuale\n';
+          for (var i = 0; i < data.unifiedList.length; i++) {
+            var r = data.unifiedList[i];
+            csv += (i + 1) + ';"' + r.name.replace(/"/g, '""') + '";' + r.lineLabel + ';' + r.mp.toFixed(2) + ';' + r.maxMp + ';' + r.pct.toFixed(2).replace('.', ',') + '%\n';
+          }
+        } else {
+          csv += 'Linea;Posizione;Coppia;MP Totali;MP Massimi;Percentuale\n';
+          for (var j = 0; j < data.nsList.length; j++) {
+            var rn = data.nsList[j];
+            csv += 'Nord-Sud;' + (j + 1) + ';"' + rn.name.replace(/"/g, '""') + '";' + rn.mp.toFixed(2) + ';' + rn.maxMp + ';' + rn.pct.toFixed(2).replace('.', ',') + '%\n';
+          }
+          for (var k = 0; k < data.eoList.length; k++) {
+            var re = data.eoList[k];
+            csv += 'Est-Ovest;' + (k + 1) + ';"' + re.name.replace(/"/g, '""') + '";' + re.mp.toFixed(2) + ';' + re.maxMp + ';' + re.pct.toFixed(2).replace('.', ',') + '%\n';
+          }
+        }
+
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'Classifica_Mitch_Mitchell_Score_' + (state.viewMode === 'unified' ? 'Unica' : 'Due_Linee') + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('File CSV esportato');
+      }
+
+      function handleScoreChange(inp) {
+        var table = parseInt(inp.getAttribute('data-table'), 10);
+        if (isNaN(table)) return;
+
+        if (!state.scores[state.currentBoard]) {
+          state.scores[state.currentBoard] = {};
+        }
+        var trimmed = inp.value.trim();
+        inp.parentNode.querySelector('.detail').textContent='Contratto / Passo';
+        if (trimmed === '' || trimmed === '-' || trimmed === '+') {
+          state.scores[state.currentBoard][table] = null;
+        } else {
+          var parsed = parseInt(trimmed, 10);
+          state.scores[state.currentBoard][table] = isNaN(parsed) ? null : parsed;
+        }
+        updateBoardCalculationsOnly();
+        renderBoardPills();
+        renderStandings();
+        saveState();
+      }
+
+      function bindEvents() {
+ for(let k of ['entry','config','standings'])el('nav-'+k).onclick=()=>{page(k);window.scrollTo?.(0,0);if(k==='entry')renderBoardPills()};
+ el('loadFile').onclick=()=>el('restore').click();
+ el('jump').onsubmit=e=>{e.preventDefault();selectBoard(+el('go').value);el('go').value=''};
+ el('nextMissing').onclick=()=>{
+ for(let i=1;i<=state.totalBoards;i++){
+ let b=(state.currentBoard-1+i)%state.totalBoards+1;
+ if(sizeOf(b)<state.numTables){selectBoard(b);return}
+ }showToast('Tutte le smazzate sono complete')};
+ el('board-rows').onkeydown=e=>{
+ if(e.key!=='Enter'||!e.target.dataset.table)return;
+ e.preventDefault();const inputs=[...el('board-rows').querySelectorAll('input')],next=inputs[inputs.indexOf(e.target)+1];
+ if(next){next.focus();next.select()}else e.target.blur()
+ };
+ page('entry');
+        document.getElementById('btn-demo').onclick = ()=>{if(confirm('Sostituire il torneo con i risultati di esempio?')){loadDemoData();page('entry')}};
+
+        document.getElementById('btn-reset-all').onclick = function () {
+          if(!confirm('Eliminare tutti i risultati del torneo?'))return;state.scores = {};
+          state.currentBoard = 1;
+          renderAll();
+          saveState();
+          showToast('Tutti i punteggi sono stati azzerati');
+        };
+
+        document.getElementById('btn-export-csv').onclick = exportCSV;
+
+        document.getElementById('btn-print').onclick = function () {
+          window.print();
+        };
+
+        document.getElementById('btn-init').onclick = function () {
+          const T=Math.min(200,Math.max(2,parseInt(el('num-tables').value,10)||4)),B=+el('boards-per-round').value;
+          if((T!==state.numTables||B!==state.boardsPerRound)&&Object.keys(state.scores).length){
+            if(!confirm('La nuova configurazione può cambiare gli abbinamenti. I risultati fuori dai nuovi limiti verranno rimossi. Continuare?')){
+              el('num-tables').value=state.numTables;el('boards-per-round').value=state.boardsPerRound;return
+            }
+            for(const b in state.scores){if(+b>T*B)delete state.scores[b];else for(const t in state.scores[b])if(+t>T)delete state.scores[b][t]}
+          }
+          applyConfiguration(true, true);
+        };
+
+        document.getElementById('default-view').onchange = function () {
+          setStandingsView(this.value, true);
+        };
+
+        document.getElementById('arrow-switch').onchange = function () {
+          state.arrowSwitch = this.value;
+          renderBoardTable();
+          renderStandings();
+          saveState();
+        };
+
+        document.getElementById('btn-prev-board').onclick = function () {
+          var next = state.currentBoard > 1 ? state.currentBoard - 1 : state.totalBoards;
+          selectBoard(next);
+        };
+
+        document.getElementById('btn-next-board').onclick = function () {
+          var next = state.currentBoard < state.totalBoards ? state.currentBoard + 1 : 1;
+          selectBoard(next);
+        };
+
+        document.getElementById('btn-clear-board').onclick = function () {
+          if(!confirm('Eliminare i risultati della smazzata '+state.currentBoard+'?'))return;delete state.scores[state.currentBoard];
+          renderAll();
+          saveState();
+          showToast('Smazzata #' + state.currentBoard + ' azzerata');
+        };
+
+        document.getElementById('btn-view-split').onclick = function () {
+          setStandingsView('split', true);
+        };
+
+        document.getElementById('btn-view-unified').onclick = function () {
+          setStandingsView('unified', true);
+        };
+
+        document.getElementById('board-pills').onclick = function (e) {
+          e = e || window.event;
+          var target = e.target || e.srcElement;
+          var btn = findAncestorWithAttr(target, 'data-board');
+          if (btn) {
+            var b = parseInt(btn.getAttribute('data-board'), 10);
+            if (!isNaN(b)) selectBoard(b);
+          }
+        };
+
+        document.getElementById('board-rows').oninput = function (e) {
+          e = e || window.event;
+          var target = e.target || e.srcElement;
+          var inp = findAncestorWithAttr(target, 'data-table');
+          if (inp) handleScoreChange(inp);
+        };
+
+        document.getElementById('pair-names-container').oninput = function (e) {
+          e = e || window.event;
+          var target = e.target || e.srcElement;
+          var inp = findAncestorWithAttr(target, 'data-line');
+          if (!inp) return;
+          var line = inp.getAttribute('data-line');
+          var pair = parseInt(inp.getAttribute('data-pair'), 10);
+          if (isNaN(pair)) return;
+
+          var clean = inp.value.trim() || ('Coppia ' + line + ' ' + pair);
+          if (line === 'NS') state.nsNames[pair] = clean;
+          else state.eoNames[pair] = clean;
+          renderBoardTable();
+          renderStandings();
+          saveState();
+        };
+      }
+
+      function boot() {
+        if (isBooted) return;
+        isBooted = true;
+        loadState();
+        bindEvents();bindExtra();
+        applyConfiguration(true, false);
+      }
+
+      /* Avvio immediato se il DOM è già pronto, altrimenti al DOMContentLoaded */
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+      setTimeout(boot, 0);
+    })();
+  </script>
+</body>
+</html>
