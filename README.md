@@ -1,4 +1,11 @@
 # Mitch-Mitchell
+
+<p align="center">
+  <img src="logo.png" width="220">
+</p>
+
+<h1 align="center">Mitch Mitchell Score</h1>
+<p align="center">Open Source Bridge Scoring Software</p>
 ## Software Review – Mitch Mitchell Score
 
 **Overall assessment: Promising open-source bridge scoring application**
