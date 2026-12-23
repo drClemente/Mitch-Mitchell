@@ -150,34 +150,34 @@ select,#edit select,.field select{height:42px;padding:0 10px;font-size:14px;line
     <section class="card" id="config-card">
       <div class="card-header">
         <h2>Parametri di gara</h2>
-        <span class="badge-top" id="config-summary-badge">4 Tavoli • 16 Smazzate • Top: 6 MP</span>
+        <span class="badge-top" id="config-summary-badge">Torneo da configurare</span>
       </div>
 
       <div class="config-grid">
         <div class="field">
           <label for="num-tables">Numero di Tavoli (2 – 200)</label>
-          <input type="number" id="num-tables" min="2" max="200" value="4" />
+          <input type="number" id="num-tables" min="2" max="200" placeholder="Inserisci numero" />
         </div>
         <div class="field">
           <label for="boards-per-round">Smazzate per Turno</label>
-          <select id="boards-per-round">
+          <select id="boards-per-round"><option value="" selected disabled>Seleziona…</option>
             <option value="1">1 Smazzata / Turno</option>
             <option value="2">2 Mani / Turno</option>
             <option value="3">3 Mani / Turno</option>
-            <option value="4" selected>4 Mani / Turno</option>
+            <option value="4">4 Mani / Turno</option>
           </select>
         </div>
         <div class="field">
           <label for="default-view">Modalità Classifica</label>
-          <select id="default-view">
+          <select id="default-view"><option value="" selected disabled>Seleziona…</option>
             <option value="split">Due Linee (Nord-Sud / Est-Ovest)</option>
             <option value="unified">Classifica Unica Generale</option>
           </select>
         </div>
         <div class="field">
           <label for="arrow-switch">Inversione delle linee</label>
-          <select id="arrow-switch">
-            <option value="no" selected>No (Mitchell Standard)</option>
+          <select id="arrow-switch"><option value="" selected disabled>Seleziona…</option>
+            <option value="no">No (Mitchell Standard)</option>
             <option value="yes">Sì, ultimo gruppo di mani</option>
           </select>
         </div>
@@ -214,7 +214,7 @@ select,#edit select,.field select{height:42px;padding:0 10px;font-size:14px;line
 <tbody id="board-rows"></tbody></table></div>
 <div class="hint-bar"><span>Punti dal lato NS · 0 per passo generale · Invio per il tavolo successivo</span><button id="btn-clear-board" class="btn-danger">Azzera mano</button></div></div></section>
 <section class="card" id="standings-card"><div class="card-header"><h2>Classifiche <span class="by">Mitch Mitchell Score · dr. Clemente</span></h2><div class="segmented"><button id="btn-view-split">Due linee</button><button id="btn-view-unified">Unica</button></div><div class="actions"><button id="btn-export-csv">Esporta CSV</button><button id="btn-print" class="btn-primary">Stampa classifica</button></div></div><p class="sub" id="rankStatus"></p><div id="standings-container"></div></section>
-<footer class="spread"><span>Mitch Mitchell Score &nbsp; / &nbsp; 09 &nbsp; · &nbsp; Modalità offline</span><span id="saveLabel"></span></footer></main>
+<footer class="spread"><span>Mitch Mitchell Score &nbsp; / &nbsp; 10 &nbsp; · &nbsp; Modalità offline</span><span id="saveLabel"></span></footer></main>
 <div class="toast-bar" role="status" id="toast-bar"></div>
   <dialog id="edit"><form id="entry">
 <h2 id="titleEdit"></h2>
@@ -254,12 +254,12 @@ select,#edit select,.field select{height:42px;padding:0 10px;font-size:14px;line
       var isBooted = false;
 
       var state = {
-        numTables: 4,
-        boardsPerRound: 4,
-        totalBoards: 16,
+        numTables: 0,
+        boardsPerRound: 0,
+        totalBoards: 0,
         currentBoard: 1,
-        viewMode: 'split',
-        arrowSwitch: 'no',
+        viewMode: '',
+        arrowSwitch: '',
         nsNames: {},
         eoNames: {},
         scores: {}
@@ -353,14 +353,15 @@ select,#edit select,.field select{height:42px;padding:0 10px;font-size:14px;line
 
       function applyConfiguration(preserveScores, notify) {
         var rawTables = parseInt(document.getElementById('num-tables').value, 10);
-        var numTables = isNaN(rawTables) ? 4 : Math.max(2, Math.min(200, rawTables));
+        var numTables = rawTables;
         document.getElementById('num-tables').value = numTables;
 
         var rawBoards = parseInt(document.getElementById('boards-per-round').value, 10);
-        var boardsPerRound = isNaN(rawBoards) ? 4 : rawBoards;
+        var boardsPerRound = rawBoards;
 
-        var viewMode = document.getElementById('default-view').value || 'split';
-        var arrowSwitch = document.getElementById('arrow-switch').value || 'no';
+        var viewMode = document.getElementById('default-view').value;
+        var arrowSwitch = document.getElementById('arrow-switch').value;
+        if (!Number.isInteger(numTables)||numTables<2||numTables>200||![1,2,3,4].includes(boardsPerRound)||!['split','unified'].includes(viewMode)||!['no','yes'].includes(arrowSwitch)) { showToast('Completa tutti i parametri di gara'); return false; }
 
         state.numTables = numTables;
         state.boardsPerRound = boardsPerRound;
@@ -377,10 +378,11 @@ select,#edit select,.field select{height:42px;padding:0 10px;font-size:14px;line
         }
 
         for (var i = 1; i <= numTables; i++) {
-          if (!state.nsNames[i]) state.nsNames[i] = 'Coppia NS ' + i;
-          if (!state.eoNames[i]) state.eoNames[i] = 'Coppia EO ' + i;
+          if (!state.nsNames[i]) state.nsNames[i] = '';
+          if (!state.eoNames[i]) state.eoNames[i] = '';
         }
 
+        for (const id of ['nav-entry','nav-standings','backup','btn-reset-all']) el(id).disabled=false;
         renderPairNameInputs();
         setStandingsView(state.viewMode, false);
         renderAll();
@@ -395,8 +397,8 @@ select,#edit select,.field select{height:42px;padding:0 10px;font-size:14px;line
         var container = document.getElementById('pair-names-container');
         var html = '';
         for (var i = 1; i <= state.numTables; i++) {
-          var nsVal = escapeHtml(state.nsNames[i] || ('Coppia NS ' + i));
-          var eoVal = escapeHtml(state.eoNames[i] || ('Coppia EO ' + i));
+          var nsVal = escapeHtml(state.nsNames[i] || '');
+          var eoVal = escapeHtml(state.eoNames[i] || '');
           html +=
             '<div class="pair-edit-row">' +
               '<span class="ns-tag">NS ' + i + ':</span>' +
@@ -589,6 +591,7 @@ function rawBoard(boardNum) {
       }
 
       function page(id){
+ if(!state.numTables)id='config';
  for(const k of ['entry','config','standings']){
  el(k+'-card').hidden=k!==id;
  el('nav-'+k).className=k===id?'active':'';
@@ -879,6 +882,7 @@ function renderBoardPills(){
       function loadDemoData() {
         document.getElementById('num-tables').value = 4;
         document.getElementById('boards-per-round').value = 4;
+        el('default-view').value='split';el('arrow-switch').value='no';
         applyConfiguration(false, false);
 
         state.scores = {
@@ -979,7 +983,8 @@ function renderBoardPills(){
         };
 
         document.getElementById('btn-init').onclick = function () {
-          const T=Math.min(200,Math.max(2,parseInt(el('num-tables').value,10)||4)),B=+el('boards-per-round').value;
+          const T=Number(el('num-tables').value),B=+el('boards-per-round').value;
+          if(!Number.isInteger(T)||T<2||T>200||![1,2,3,4].includes(B)||!el('default-view').value||!el('arrow-switch').value){showToast('Completa tutti i parametri di gara');return;}
           if((T!==state.numTables||B!==state.boardsPerRound)&&Object.keys(state.scores).length){
             if(!confirm('La nuova configurazione può cambiare gli abbinamenti. I risultati fuori dai nuovi limiti verranno rimossi. Continuare?')){
               el('num-tables').value=state.numTables;el('boards-per-round').value=state.boardsPerRound;return
@@ -990,10 +995,11 @@ function renderBoardPills(){
         };
 
         document.getElementById('default-view').onchange = function () {
-          setStandingsView(this.value, true);
+          if(state.numTables)setStandingsView(this.value, true);
         };
 
         document.getElementById('arrow-switch').onchange = function () {
+          if(!state.numTables)return;
           state.arrowSwitch = this.value;
           renderBoardTable();
           renderStandings();
@@ -1051,7 +1057,7 @@ function renderBoardPills(){
           var pair = parseInt(inp.getAttribute('data-pair'), 10);
           if (isNaN(pair)) return;
 
-          var clean = inp.value.trim() || ('Coppia ' + line + ' ' + pair);
+          var clean = inp.value.trim();
           if (line === 'NS') state.nsNames[pair] = clean;
           else state.eoNames[pair] = clean;
           renderBoardTable();
@@ -1063,9 +1069,10 @@ function renderBoardPills(){
       function boot() {
         if (isBooted) return;
         isBooted = true;
-        loadState();
         bindEvents();bindExtra();
-        applyConfiguration(true, false);
+        page('config');
+        for(const id of ['tables','pairs','boards','max'])el(id).textContent='—';
+        for(const id of ['nav-entry','nav-standings','backup','btn-reset-all'])el(id).disabled=true;
       }
 
       /* Avvio immediato se il DOM è già pronto, altrimenti al DOMContentLoaded */
